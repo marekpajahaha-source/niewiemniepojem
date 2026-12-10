@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dla Ciebie ♥</title>
+  <style>
+    :root {
+      --bg: #0f0c18;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #ff5e9c;
+      --accent-2: #7b61ff;
+      --spotify: #1db954;
+      --text: #f7f4ff;
+      --muted: #b9b1cf;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #25163a 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 12px 0 4px;
+    }
+
+    .heart {
+      font-size: 2.4rem;
+      display: inline-block;
+      animation: pulse 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .counter-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .counter-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .counter-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .note-box {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      margin-top: 12px;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-spotify {
+      background: rgba(29, 185, 84, 0.16);
+      border: 1px solid rgba(29, 185, 84, 0.45);
+      color: #e9fff0;
+    }
+
+    .song-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .song-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2d234a, #5c3d99);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .song-info strong {
+      display: block;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .song-info span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .summary-list li {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.4;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="heart">💗</div>
+      <h1>Hej, to miejsce jest tylko dla Ciebie</h1>
+      <p class="subtitle">Zeskanowałaś tag, więc pamiętaj – myślę o Tobie i Cię kocham.</p>
+    </div>
+
+    <!-- LICZNIK CZASU -->
+    <div class="card">
+      <div class="card-title">Nasze podsumowanie w liczbach</div>
+      <div class="counter-grid">
+        <div class="counter-box">
+          <div class="counter-num" id="days">50</div>
+          <div class="counter-label">dni</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="hours">20</div>
+          <div class="counter-label">godzin</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="minutes">15</div>
+          <div class="counter-label">minut</div>
+        </div>
+      </div>
+      <p class="subtitle" style="text-align:center; margin-top:10px;">
+        Wtedy Nasza Relacja sie zaczęła 
+      </p>
+    </div>
+
+    <!-- LOSOWANIE WIADOMOŚCI -->
+    <div class="card">
+      <div class="card-title">Gdy masz gorszy dzień albo tęsknisz</div>
+      <div class="note-box" id="love-note">
+        Kliknij przycisk poniżej, żeby wylosować wiadomość ode mnie 💌
+      </div>
+      <button class="btn" onclick="nextNote()">Losuj słodką wiadomość</button>
+    </div>
+
+    <!-- ULUBIONA PIOSENKA -->
+    <div class="card">
+      <div class="card-title">Nasza piosenka 🎧</div>
+      <div class="song-badge">
+        <div class="song-icon">🪞</div>
+        <div class="song-info">
+          <strong>16 Mirrors</strong>
+          <span>Alex G • Trick</span>
+        </div>
+      </div>
+      <p style="font-size: 0.92rem; line-height: 1.45; color: var(--muted);">
+        Za każdym razem, gdy leci ten kawałek, od razu kojarzysz mi się Ty.
+      </p>
+      <a id="song-link" class="btn btn-spotify" href="https://open.spotify.com/search/16%20Mirrors%20Alex%20G" target="_blank" rel="noopener">
+        ▶ Odpal „16 Mirrors” na Spotify
+      </a>
+    </div>
+
+    <!-- PODSUMOWANIE / WSPOMNIENIA -->
+    <div class="card">
+      <div class="card-title">Za co Cię uwielbiam</div>
+      <ul class="summary-list">
+        <li>🌙 Za wszystkie nasze rozmowy do późna i pisanie o wszystkim.</li>
+        <li>😂 Za Twoje poczucie humoru, które potrafi poprawić mi najgorszy dzień.</li>
+        <li>🤍 Za to że zawsze mogę na Ciebie liczyć i mogę być przy Tobie sobą.</li>
+           </ul>
+    </div>
+
+    <div class="footer">Zrobione specjalnie dla Ciebie • Kocham Cię Oliwia ♥</div>
+  </div>
+
+  <script>
+    // 1. USTAW DATĘ POCZĄTKU (RRRR-MM-DDTHH:MM:SS)
+    const startDate = new Date("2026-04-01T18:00:00");
+
+    // 2. LINK DO PIOSENKI NA SPOTIFY (możesz wkleić dokładny link Udostępnij -> Kopiuj link)
+    const favoriteSongUrl = "https://open.spotify.com/search/16%20Mirrors%20Alex%20G";
+
+    // 3. WPISZ SWOJE WIADOMOŚCI DO LOSOWANIA
+    const messages = [
+      "Jesteś Piękna i kocham cie bardzooo <3",
+      "Jeśli właśnie to czytasz, uśmiechnij się – jesteś dla mnie najważniejsza.",
+      "Dziękuję, że jesteś przy mnie i że mogę z Tobą pisać o każdej porze.",
+      "Jesteś moją ulubioną osobą na całym świecie. Serio.",
+      "Nawet w najgorszy dzień wystarczy mi jedna wiadomość od Ciebie, żeby było lepiej.",  ];
+
+    document.getElementById("song-link").href = favoriteSongUrl;
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+    }
+
+    let lastIndex = -1;
+    function nextNote() {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * messages.length);
+      } while (idx === lastIndex && messages.length > 1);
+      lastIndex = idx;
+      document.getElementById("love-note").textContent = messages[idx];
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 30000);
+  </script>
+</body>
+</html>
